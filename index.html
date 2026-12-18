@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,28 +42,53 @@
     ]
   }
   </script>
-  <script src="script.js" defer></script>
+<style>
+  :root{--cream:#fff8ef;--cream-deep:#faecd9;--plum:#43291f;--plum-soft:#654c42;--gold:#814329;--gold-bright:#ffd3b5;--ink:#36241e;--white:#fffdfa;--radius:12px}
+  .site-header{position:static;min-height:66px;padding-block:.55rem;background:var(--white)}
+  .brand-name{white-space:normal;overflow:visible;line-height:1.18}
+  .site-nav{display:flex;align-items:center;gap:clamp(.7rem,3vw,1.8rem);font-weight:650;font-size:.88rem}
+  .site-nav a,.inline-action{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+  .skip-link{position:absolute;top:0;left:.75rem;transform:translateY(-150%);background:var(--white);padding:.65rem;z-index:70}
+  .skip-link:focus{transform:none}
+  .hero{background:#f7e7d1;border-bottom:1px solid #e4cfbb}
+  .hero-inner{max-width:1040px;text-align:left;padding:clamp(2.1rem,6vw,4.7rem) 0;width:calc(100% - clamp(2rem,10vw,5rem))}
+  .hero .eyebrow{letter-spacing:.085em;font-size:.72rem}
+  .hero h1{max-width:17ch;font-size:clamp(2.25rem,5.5vw,4.35rem);line-height:1.04;letter-spacing:-.038em;margin-bottom:1rem}
+  .hero .lede{margin:0 0 1.15rem;max-width:44ch}
+  .hero-actions{justify-content:flex-start;gap:.45rem 1.2rem}
+  .btn{border-radius:8px;padding:.62rem 1rem;white-space:normal}
+  .btn-call{background:#914427}.inline-action{font-weight:650}
+  .hero-note{display:flex;flex-wrap:wrap;gap:.25rem .7rem;margin:1rem 0 0;font-size:.86rem}
+  .section{padding-block:clamp(2.2rem,5.5vw,4.2rem)}
+  .service-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.25rem;row-gap:0}
+  .service-card{background:transparent;border:0;border-top:1px solid #e5d5c8;border-radius:0;padding:1.05rem 0}
+  .service-card:hover{box-shadow:none;transform:none}
+  .review-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .hours-layout{display:block}.hours-info{max-width:38rem}.hours-note{color:var(--plum-soft);font-size:.9rem}
+  @media(max-width:650px){.service-grid{grid-template-columns:1fr}.site-header{gap:.55rem}.hero .lede{font-size:1rem}.hero h1{max-width:15ch}.hero-note{align-items:center}}
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#home">
       <span class="brand-mark" aria-hidden="true">P.S.</span>
       <span class="brand-name">Hair Salon <em>&amp;</em> Wellness Spa</span>
     </a>
-    <a class="btn btn-call btn-sm" href="tel:+27728324118">Call to Book</a>
+    <nav class="site-nav" aria-label="Main"><a href="#services">Services</a><a href="#hours">Visit</a></nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section id="home" class="hero">
-      <div class="hero-inner" data-reveal>
-        <p class="eyebrow">Randfontein &middot; 4.7&#9733; on Google</p>
-        <h1>Welcome to a <span class="accent">P.S. Hair</span> Experience</h1>
-        <p class="lede">Hair, skin and wellness in one warm place — for you, your little ones, and every occasion worth looking good for.</p>
+      <div class="hero-inner">
+        <p class="eyebrow">Your local salon in Randfontein</p>
+        <h1>Hair, beauty and wellness, close to home.</h1>
+        <p class="lede">Come in for a fresh style, a facial or a little time to yourself. We’ll help you find the right appointment.</p>
         <div class="hero-actions">
-          <a class="btn btn-call" href="tel:+27728324118">Call to Book</a>
-          <a class="btn btn-whatsapp" href="https://wa.me/27728324118">WhatsApp Us</a>
+          <a class="btn btn-call" href="https://wa.me/27728324118?text=Hi%20P.S.%20Salon%2C%20I%27d%20like%20to%20enquire%20about%20an%20appointment.">Enquire on WhatsApp</a>
+          <a class="inline-action" href="tel:+27728324118">Call 072 832 4118</a>
         </div>
-        <p class="hero-note">Open Tue&ndash;Sun &middot; 56 6th St, Randfontein</p>
+        <p class="hero-note"><a href="#hours">56 6th Street, Randfontein</a> <span aria-hidden="true">·</span> <a href="https://share.google/pIOUB5z0UMnCJPckw">4.7 on Google</a></p>
       </div>
     </section>
 
@@ -72,31 +97,31 @@
         <p class="eyebrow">What we do</p>
         <h2>Services</h2>
         <ul class="service-grid">
-          <li class="service-card" data-reveal>
+          <li class="service-card">
             <h3>Hair</h3>
             <p>Cuts, colour and styling for the whole family.</p>
           </li>
-          <li class="service-card" data-reveal>
+          <li class="service-card">
             <h3>Facials &amp; Skincare</h3>
             <p>Rejuvenating facials that leave your skin glowing.</p>
           </li>
-          <li class="service-card" data-reveal>
+          <li class="service-card">
             <h3>Body Sculpting</h3>
             <p>Body treatments to shape, tone and refresh.</p>
           </li>
-          <li class="service-card" data-reveal>
+          <li class="service-card">
             <h3>Eyebrow Threading</h3>
             <p>Precise shaping for clean, defined brows.</p>
           </li>
-          <li class="service-card" data-reveal>
+          <li class="service-card">
             <h3>Lashes</h3>
             <p>Lash services that open up your eyes.</p>
           </li>
-          <li class="service-card" data-reveal>
+          <li class="service-card">
             <h3>Waxing</h3>
             <p>Smooth, lasting hair removal with care.</p>
           </li>
-          <li class="service-card" data-reveal>
+          <li class="service-card">
             <h3>Makeup</h3>
             <p>Looks for weddings, photos and nights out.</p>
           </li>
@@ -106,22 +131,22 @@
     <section id="reviews" class="section reviews">
       <div class="section-inner">
         <p class="eyebrow">Kind words</p>
-        <h2>Loved by Randfontein</h2>
-        <p class="rating-line"><strong>4.7 &#9733;</strong> &middot; 16 reviews on Google</p>
+        <h2>What customers say</h2>
+        <p class="rating-line"><strong>4.7 &#9733;</strong> &middot; <a href="https://share.google/pIOUB5z0UMnCJPckw">16 reviews on Google</a></p>
         <div class="review-grid">
-          <figure class="review-card" data-reveal>
+          <figure class="review-card">
             <blockquote>
               <p>&ldquo;We (My daughter and I) had an amazing experience. The service was top-notch and exceeded my expectations. I would highly recommend it to anyone looking for a spa for both mommies and kiddies. Thanks for an excellent service.&rdquo;</p>
             </blockquote>
             <figcaption>Google review &middot; 2023</figcaption>
           </figure>
-          <figure class="review-card" data-reveal>
+          <figure class="review-card">
             <blockquote>
               <p>&ldquo;Very friendly staff and welcoming.&rdquo;</p>
             </blockquote>
             <figcaption>Google review &middot; 2023</figcaption>
           </figure>
-          <figure class="review-card" data-reveal>
+          <figure class="review-card">
             <blockquote>
               <p>&ldquo;Place is aesthetically pleasing. Love my lashes.&rdquo;</p>
             </blockquote>
@@ -132,7 +157,7 @@
     </section>
 
     <section id="hours" class="section hours">
-      <div class="section-inner hours-layout" data-reveal>
+      <div class="section-inner hours-layout">
         <div class="hours-info">
           <p class="eyebrow">Visit us</p>
           <h2>Hours &amp; Location</h2>
@@ -150,17 +175,10 @@
           </table>
           <address class="address">
             56 6th St, Randfontein,<br>
-            Johannesburg, 1759, South Africa
+            At Jimmy’s MIDAS, Randfontein 1759
           </address>
-          <a class="btn btn-whatsapp" href="https://www.google.com/maps/place/P.+S.+Hair+Salon+%26+Wellness+Spa/@-26.1800409,27.7038442,17z/data=!4m15!1m8!3m7!1s0x1e9597d9b42586d7:0xcb54967d1bd8c1e1!2s56+6th+St,+Randfontein,+Johannesburg,+1759!3b1!8m2!3d-26.1800409!4d27.7038442!16s%2Fg%2F11nbzw5jxn!3m5!1s0x1e9597d9b6a2ddf5:0x4727129f01d8d4b5!8m2!3d-26.1800449!4d27.703832!16s%2Fg%2F11b7lbynmr?entry=ttu">Get Directions</a>
-        </div>
-        <div class="map-wrap">
-          <iframe
-            title="Map showing P. S. Hair Salon &amp; Wellness Spa, 56 6th St, Randfontein"
-            src="https://www.google.com/maps?cid=5127087174924686517&amp;output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
+          <p class="hours-note">Hours shown are from Google. Please confirm holiday hours before visiting.</p>
+          <a class="btn btn-whatsapp" href="https://www.google.com/maps/place/P.+S.+Hair+Salon+%26+Wellness+Spa/@-26.1800409,27.7038442,17z/data=!4m6!3m5!1s0x1e9597d9b6a2ddf5:0x4727129f01d8d4b5!8m2!3d-26.1800449!4d27.703832!16s%2Fg%2F11b7lbynmr?entry=ttu&amp;g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D">Open in Google Maps</a>
         </div>
       </div>
     </section>
